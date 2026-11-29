@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bayen Market</title>
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="4351.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,6 +40,11 @@
       line-height: 1.65;
     }
 
+    .ar-desc {
+      direction: rtl;
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -64,15 +68,17 @@
       cursor: pointer;
     }
 
-    .brand-logo-img {
-      width: 44px;
-      height: 44px;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      object-fit: contain;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      padding: 2px;
-      display: block;
+      background-color: var(--accent);
+      color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
     }
 
     .brand {
@@ -166,18 +172,6 @@
       box-shadow: var(--shadow-card);
     }
 
-    .hero-logo-preview {
-      width: 92px;
-      height: 92px;
-      object-fit: contain;
-      border-radius: 16px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      padding: 6px;
-      margin: 0 auto 14px;
-      display: block;
-    }
-
     .hero-badge {
       display: inline-block;
       padding: 4px 14px;
@@ -201,7 +195,7 @@
       color: var(--ink-muted);
       max-width: 680px;
       margin: 0 auto 22px;
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
 
     .features-bar {
@@ -311,11 +305,10 @@
       display: block;
     }
 
-    .product-placeholder-logo {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-      opacity: 0.7;
+    .product-placeholder-text {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
     }
 
     .product-body {
@@ -354,7 +347,6 @@
       color: var(--accent);
     }
 
-    /* صفحة تفاصيل المنتج والنموذج المباشر */
     .detail-view {
       display: none;
       background: var(--bg-surface);
@@ -443,7 +435,6 @@
       white-space: pre-line;
     }
 
-    /* دوائر اختيار اللون */
     .color-selector-box {
       margin-bottom: 16px;
     }
@@ -483,7 +474,6 @@
       outline-offset: 2px;
     }
 
-    /* صف الكمية + زر الإضافة للسلة */
     .qty-cart-row {
       display: flex;
       gap: 10px;
@@ -533,7 +523,6 @@
       color: #ffffff;
     }
 
-    /* نموذج الطلب الفوري داخل صفحة المنتج */
     .express-checkout-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -624,6 +613,41 @@
       font-size: 1.08rem;
       font-weight: 800;
       color: var(--ink-main);
+    }
+
+    .account-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-elevated);
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .auth-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .profile-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .empty-store-box {
@@ -885,12 +909,15 @@
 <body>
   <header>
     <div class="brand-box" onclick="showAccueil()">
-      <img id="headerLogoImg" class="brand-logo-img" src="4351.png" alt="Bayen Market Logo" />
+      <div class="brand-mark">B</div>
       <div class="brand">Bayen Market</div>
     </div>
     <div class="nav-actions">
       <button type="button" id="navAccueilBtn" class="nav-active" onclick="showAccueil()">Accueil</button>
       <button type="button" id="navProduitsBtn" onclick="showProduits()">Produits</button>
+      <button type="button" id="navCompteBtn" onclick="openAccountPage()">
+        <span id="accountNavLabel">Compte</span>
+      </button>
       <button type="button" class="btn-accent" onclick="openCartPage()">
         Panier (<span id="cartCount">0</span>)
       </button>
@@ -899,18 +926,85 @@
   </header>
 
   <main>
-    <!-- صفحة Accueil -->
+    <!-- Compte client -->
+    <section id="accountPage" class="page-section" aria-label="Compte client">
+      <div class="account-card">
+        <div class="panel-header">
+          <h2>Espace Client</h2>
+          <button type="button" onclick="showProduits()">Voir les produits</button>
+        </div>
+
+        <div id="loggedInProfileBox" style="display: none;">
+          <div class="profile-box" id="profileDetailsCard"></div>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-accent" onclick="showProduits()">Commander maintenant</button>
+            <button type="button" onclick="logoutCustomer()">Se déconnecter</button>
+          </div>
+        </div>
+
+        <div id="authFormsWrapper">
+          <div class="auth-tabs">
+            <button type="button" id="tabRegisterBtn" class="btn-accent" onclick="switchAuthTab('register')">Créer un compte</button>
+            <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')">Connexion</button>
+          </div>
+
+          <form id="registerCustomerForm" class="auth-form-grid" onsubmit="handleRegisterCustomer(event)">
+            <div class="field">
+              <label for="accFullName">Nom et Prénom</label>
+              <input type="text" id="accFullName" placeholder="Nom et Prénom" required />
+            </div>
+            <div class="field">
+              <label for="accPhone">Téléphone</label>
+              <input type="tel" id="accPhone" placeholder="Téléphone" required />
+            </div>
+            <div class="field">
+              <label for="accRegion">Région</label>
+              <select id="accRegion" required></select>
+            </div>
+            <div class="field">
+              <label for="accPassword">Mot de passe</label>
+              <input type="password" id="accPassword" placeholder="Mot de passe" required />
+            </div>
+            <div class="field full">
+              <label for="accAddress">Adresse</label>
+              <input type="text" id="accAddress" placeholder="Adresse complète" required />
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn-accent">Enregistrer mon compte</button>
+            </div>
+          </form>
+
+          <form id="loginCustomerForm" class="auth-form-grid" style="display: none;" onsubmit="handleLoginCustomer(event)">
+            <div class="field">
+              <label for="loginPhone">Téléphone</label>
+              <input type="tel" id="loginPhone" placeholder="Numéro de téléphone" required />
+            </div>
+            <div class="field">
+              <label for="loginPassword">Mot de passe</label>
+              <input type="password" id="loginPassword" placeholder="Mot de passe" required />
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn-accent">Se connecter</button>
+            </div>
+          </form>
+
+          <div id="accountStatusMsg" class="status-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accueil -->
     <section id="accueilPage" class="page-section active" aria-label="Accueil">
       <div class="hero-banner">
-        <img id="heroLogoImg" class="hero-logo-preview" src="4351.png" alt="Bayen Market" />
         <div class="hero-badge">Bayen Market</div>
-        <h1>Décorez et équipez votre espace avec style</h1>
-        <p>
-          Bienvenue sur Bayen Market, votre boutique en ligne dédiée aux articles de décoration et d'aménagement sélectionnés avec soin. Découvrez nos produits, choisissez votre couleur préférée et commandez en quelques secondes avec paiement à la livraison.
+        <h1>Décorez votre espace avec style</h1>
+        <p class="ar-desc">
+          مرحباً بكم في Bayen Market، متجر إلكتروني يقدم لكم تشكيلة مختارة بعناية من منتجات الديكور واللوازم المنزلية العصرية بجودة عالية وأسعار مناسبة، مع إمكانية اختيار اللون والكمية وإتمام الطلب بسهولة مع خدمة الدفع عند الاستلام.
         </p>
-        <button type="button" class="btn-accent" onclick="showProduits()">
-          Voir les produits
-        </button>
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn-accent" onclick="showProduits()">Voir les produits</button>
+          <button type="button" onclick="openAccountPage()">Créer un compte</button>
+        </div>
       </div>
 
       <div class="features-bar">
@@ -942,7 +1036,7 @@
       </section>
     </section>
 
-    <!-- صفحة Produits -->
+    <!-- Produits -->
     <section id="produitsPage" class="page-section" aria-label="Produits">
       <h2 class="section-title">Produits</h2>
       <div class="filter-bar" aria-label="Recherche et tri des produits">
@@ -961,7 +1055,7 @@
       <div id="productsGrid" class="products-grid"></div>
     </section>
 
-    <!-- صفحة تفاصيل المنتج + نموذج الشراء الفوري -->
+    <!-- Détails produit + Achat direct -->
     <section id="productDetailPage" class="detail-view" aria-label="Détails du produit">
       <div class="panel-header">
         <h2>Détails du produit</h2>
@@ -970,7 +1064,7 @@
       <div id="productDetailContent"></div>
     </section>
 
-    <!-- صفحة السلة -->
+    <!-- Panier -->
     <section id="cartPage" class="cart-view" aria-label="Panier et coordonnées">
       <div class="panel-header">
         <h2>Panier et livraison</h2>
@@ -1007,7 +1101,7 @@
         </div>
 
         <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="submit" class="btn-buy-now" style="width: auto; padding: 12px 24px;">🛒 Acheter maintenant</button>
+          <button type="submit" class="btn-buy-now" style="width: auto; padding: 12px 24px;">Acheter maintenant</button>
           <button type="button" onclick="clearCart()">Vider le panier</button>
         </div>
       </form>
@@ -1015,22 +1109,18 @@
       <div id="orderConfirmation" class="status-box"></div>
     </section>
 
-    <!-- لوحة إدارة المتجر -->
+    <!-- Administration -->
     <section id="adminPanel" class="admin-panel" aria-label="Administration">
       <div class="panel-header">
         <h2>Administration — Bayen Market</h2>
         <button type="button" onclick="closeAdminPanel()">Fermer</button>
       </div>
 
-      <h3 class="section-title">Paramètres généraux (Logo et Livraison)</h3>
+      <h3 class="section-title">Paramètres de livraison</h3>
       <div class="admin-grid">
         <div class="field">
           <label for="shippingFeeInput">Frais de livraison (DT)</label>
           <input type="number" id="shippingFeeInput" min="0" step="0.5" value="7" onchange="updateShippingFee(this.value)" />
-        </div>
-        <div class="field">
-          <label for="customLogoFile">Changer le logo (aperçu local)</label>
-          <input type="file" id="customLogoFile" accept="image/*" onchange="handleLogoUpload(event)" />
         </div>
       </div>
 
@@ -1099,7 +1189,6 @@
   <script>
     const WHATSAPP_NUMBER = "21626154728";
     const ALLOWED_ADMIN_CODES = ["1234", "2026", "BAYEN"];
-    const DEFAULT_LOGO_SRC = "4351.png";
     const DEFAULT_PRODUCTS = [];
 
     const TUNISIA_REGIONS = [
@@ -1131,19 +1220,33 @@
       "rose": "#ec4899"
     };
 
-    let logoSrc = localStorage.getItem("bayen_market_logo_v1") || DEFAULT_LOGO_SRC;
     let shippingFee = parseFloat(localStorage.getItem("bayen_market_shipping_v1") || "7");
     if (isNaN(shippingFee) || shippingFee < 0) shippingFee = 7;
 
     let products = JSON.parse(localStorage.getItem("bayen_market_warm_v4_products") || "null") || DEFAULT_PRODUCTS;
     let cart = JSON.parse(localStorage.getItem("bayen_market_warm_v4_cart") || "[]");
     let orders = JSON.parse(localStorage.getItem("bayen_market_warm_v4_orders") || "[]");
+    let customerAccounts = JSON.parse(localStorage.getItem("bayen_market_accounts_v1") || "[]");
+    let activeCustomerPhone = localStorage.getItem("bayen_market_active_customer_v1") || "";
     let draftImages = [];
 
     let currentDetailProductId = null;
     let currentDetailImageIndex = 0;
     let currentDetailSelectedColor = "";
     let currentDetailQty = 1;
+
+    function getActiveCustomer() {
+      if (!activeCustomerPhone) return null;
+      return customerAccounts.find((acc) => acc.phone === activeCustomerPhone) || null;
+    }
+
+    function updateAccountHeaderBadge() {
+      const labelEl = document.getElementById("accountNavLabel");
+      const acc = getActiveCustomer();
+      if (labelEl) {
+        labelEl.textContent = acc ? `Compte (${acc.fullName.split(" ")[0]})` : "Compte";
+      }
+    }
 
     function getRegionOptionsHtml(selected = "") {
       const placeholder = `<option value="" disabled ${!selected ? "selected" : ""}>Région</option>`;
@@ -1158,17 +1261,6 @@
       return COLOR_MAP[key] || "#7c858a";
     }
 
-    function applyLogoImages() {
-      const safeSrc = escapeAttr(logoSrc) || DEFAULT_LOGO_SRC;
-      const headerImg = document.getElementById("headerLogoImg");
-      const heroImg = document.getElementById("heroLogoImg");
-      const favicon = document.getElementById("dynamicFavicon");
-
-      if (headerImg) headerImg.src = safeSrc;
-      if (heroImg) heroImg.src = safeSrc;
-      if (favicon) favicon.href = safeSrc;
-    }
-
     function initAdminAccessButton() {
       const params = new URLSearchParams(window.location.search);
       const btn = document.getElementById("adminNavBtn");
@@ -1177,6 +1269,8 @@
       }
       const shipInput = document.getElementById("shippingFeeInput");
       if (shipInput) shipInput.value = shippingFee;
+      const accRegion = document.getElementById("accRegion");
+      if (accRegion) accRegion.innerHTML = getRegionOptionsHtml();
     }
 
     function updateShippingFee(val) {
@@ -1194,9 +1288,108 @@
         localStorage.setItem("bayen_market_warm_v4_products", JSON.stringify(products));
         localStorage.setItem("bayen_market_warm_v4_cart", JSON.stringify(cart));
         localStorage.setItem("bayen_market_warm_v4_orders", JSON.stringify(orders));
+        localStorage.setItem("bayen_market_accounts_v1", JSON.stringify(customerAccounts));
+        localStorage.setItem("bayen_market_active_customer_v1", activeCustomerPhone);
       } catch (err) {
         alert("Espace de stockage saturé par la taille des images.");
       }
+    }
+
+    function switchAuthTab(mode) {
+      const regForm = document.getElementById("registerCustomerForm");
+      const logForm = document.getElementById("loginCustomerForm");
+      const tabReg = document.getElementById("tabRegisterBtn");
+      const tabLog = document.getElementById("tabLoginBtn");
+      const msg = document.getElementById("accountStatusMsg");
+      if (msg) msg.classList.remove("show");
+
+      if (mode === "login") {
+        regForm.style.display = "none";
+        logForm.style.display = "grid";
+        tabLog.classList.add("btn-accent");
+        tabReg.classList.remove("btn-accent");
+      } else {
+        logForm.style.display = "none";
+        regForm.style.display = "grid";
+        tabReg.classList.add("btn-accent");
+        tabLog.classList.remove("btn-accent");
+      }
+    }
+
+    function renderAccountView() {
+      const acc = getActiveCustomer();
+      const profileBox = document.getElementById("loggedInProfileBox");
+      const authWrapper = document.getElementById("authFormsWrapper");
+      const detailsCard = document.getElementById("profileDetailsCard");
+
+      if (acc) {
+        profileBox.style.display = "block";
+        authWrapper.style.display = "none";
+        detailsCard.innerHTML = `
+          <div><strong>Nom et Prénom :</strong> ${escapeHtml(acc.fullName)}</div>
+          <div><strong>Téléphone :</strong> ${escapeHtml(acc.phone)}</div>
+          <div><strong>Région :</strong> ${escapeHtml(acc.region)}</div>
+          <div><strong>Adresse :</strong> ${escapeHtml(acc.address)}</div>
+        `;
+      } else {
+        profileBox.style.display = "none";
+        authWrapper.style.display = "block";
+      }
+    }
+
+    function handleRegisterCustomer(event) {
+      event.preventDefault();
+      const fullName = document.getElementById("accFullName").value.trim();
+      const phone = document.getElementById("accPhone").value.trim();
+      const region = document.getElementById("accRegion").value.trim();
+      const address = document.getElementById("accAddress").value.trim();
+      const password = document.getElementById("accPassword").value;
+
+      if (!fullName || !phone || !region || !address || !password) return;
+
+      const existingIdx = customerAccounts.findIndex((c) => c.phone === phone);
+      const accountObj = { fullName, phone, region, address, password };
+
+      if (existingIdx >= 0) {
+        customerAccounts[existingIdx] = accountObj;
+      } else {
+        customerAccounts.push(accountObj);
+      }
+
+      activeCustomerPhone = phone;
+      saveAll();
+      updateAccountHeaderBadge();
+      renderAccountView();
+      document.getElementById("registerCustomerForm").reset();
+    }
+
+    function handleLoginCustomer(event) {
+      event.preventDefault();
+      const phone = document.getElementById("loginPhone").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const msg = document.getElementById("accountStatusMsg");
+
+      const found = customerAccounts.find((c) => c.phone === phone && c.password === password);
+      if (!found) {
+        if (msg) {
+          msg.textContent = "Numéro de téléphone ou mot de passe incorrect.";
+          msg.classList.add("show");
+        }
+        return;
+      }
+
+      activeCustomerPhone = found.phone;
+      saveAll();
+      updateAccountHeaderBadge();
+      renderAccountView();
+      document.getElementById("loginCustomerForm").reset();
+    }
+
+    function logoutCustomer() {
+      activeCustomerPhone = "";
+      saveAll();
+      updateAccountHeaderBadge();
+      renderAccountView();
     }
 
     function compressImageFile(file, maxWidth = 800, quality = 0.72) {
@@ -1224,22 +1417,6 @@
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
-    }
-
-    async function handleLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file || !file.type.startsWith("image/")) return;
-      try {
-        logoSrc = await compressImageFile(file, 320, 0.85);
-        try {
-          localStorage.setItem("bayen_market_logo_v1", logoSrc);
-        } catch (_) {}
-        applyLogoImages();
-        renderProducts();
-      } catch (err) {
-        console.error(err);
-      }
-      event.target.value = "";
     }
 
     async function handleSelectedFiles(event) {
@@ -1279,7 +1456,7 @@
     }
 
     function setActiveNavButton(activeId) {
-      ["navAccueilBtn", "navProduitsBtn"].forEach((id) => {
+      ["navAccueilBtn", "navProduitsBtn", "navCompteBtn"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         if (id === activeId) {
@@ -1291,6 +1468,7 @@
     }
 
     function hideAllMainViews() {
+      document.getElementById("accountPage").classList.remove("active");
       document.getElementById("accueilPage").classList.remove("active");
       document.getElementById("produitsPage").classList.remove("active");
       document.getElementById("productDetailPage").classList.remove("active");
@@ -1310,6 +1488,14 @@
       document.getElementById("produitsPage").classList.add("active");
       setActiveNavButton("navProduitsBtn");
       renderProducts();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openAccountPage() {
+      hideAllMainViews();
+      document.getElementById("accountPage").classList.add("active");
+      setActiveNavButton("navCompteBtn");
+      renderAccountView();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1343,7 +1529,6 @@
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
       grid.innerHTML = "";
-      const currentLogo = escapeAttr(logoSrc) || DEFAULT_LOGO_SRC;
 
       if (products.length === 0) {
         grid.innerHTML = `
@@ -1371,7 +1556,7 @@
         const firstImg = imgs[0] || "";
         const mediaHtml = firstImg
           ? `<img src="${escapeAttr(firstImg)}" alt="${escapeHtml(prod.name)}" />`
-          : `<img class="product-placeholder-logo" src="${currentLogo}" alt="Bayen Market" />`;
+          : `<span class="product-placeholder-text">B</span>`;
 
         const card = document.createElement("div");
         card.className = "product-card";
@@ -1453,11 +1638,11 @@
 
       const imgs = getProductImages(prod);
       const activeImg = imgs[currentDetailImageIndex] || imgs[0] || "";
-      const currentLogo = escapeAttr(logoSrc) || DEFAULT_LOGO_SRC;
+      const acc = getActiveCustomer();
 
       const mainImgHtml = activeImg
         ? `<img src="${escapeAttr(activeImg)}" alt="${escapeHtml(prod.name)}" />`
-        : `<img class="product-placeholder-logo" src="${currentLogo}" alt="Bayen Market" />`;
+        : `<span class="product-placeholder-text">B</span>`;
 
       const thumbsHtml = imgs.length > 0
         ? `
@@ -1526,17 +1711,17 @@
                 <button type="button" onclick="changeDetailQty(1)">+</button>
               </div>
               <button type="button" class="btn-dark-cart" onclick="addDetailProductToCart()">
-                🛒 Ajouter au Panier
+                Ajouter au Panier
               </button>
             </div>
 
             <form class="express-checkout-card" onsubmit="submitDirectProductOrder(event)">
-              <input type="text" id="directFullName" placeholder="Nom et Prénom" required />
-              <input type="tel" id="directPhone" placeholder="Téléphone" required />
+              <input type="text" id="directFullName" placeholder="Nom et Prénom" value="${acc ? escapeAttr(acc.fullName) : ""}" required />
+              <input type="tel" id="directPhone" placeholder="Téléphone" value="${acc ? escapeAttr(acc.phone) : ""}" required />
               <select id="directRegion" required>
-                ${getRegionOptionsHtml()}
+                ${getRegionOptionsHtml(acc ? acc.region : "")}
               </select>
-              <input type="text" id="directAddress" placeholder="Adresse" required />
+              <input type="text" id="directAddress" placeholder="Adresse" value="${acc ? escapeAttr(acc.address) : ""}" required />
 
               <div class="payment-method-box">
                 <div class="payment-method-title">Méthodes de paiement</div>
@@ -1547,7 +1732,7 @@
               </div>
 
               <button type="submit" class="btn-buy-now">
-                🛒 Acheter maintenant
+                Acheter maintenant
               </button>
 
               <div class="order-summary-box">
@@ -1677,10 +1862,21 @@
       document.getElementById("cartPage").classList.add("active");
       document.getElementById("orderConfirmation").classList.remove("show");
       setActiveNavButton("");
+
+      const acc = getActiveCustomer();
       const cartReg = document.getElementById("cartRegion");
-      if (cartReg && !cartReg.innerHTML.trim()) {
-        cartReg.innerHTML = getRegionOptionsHtml();
+      if (cartReg) {
+        cartReg.innerHTML = getRegionOptionsHtml(acc ? acc.region : "");
       }
+      if (acc) {
+        const fn = document.getElementById("firstName");
+        const ph = document.getElementById("phone");
+        const ad = document.getElementById("address");
+        if (fn && !fn.value) fn.value = acc.fullName;
+        if (ph && !ph.value) ph.value = acc.phone;
+        if (ad && !ad.value) ad.value = acc.address;
+      }
+
       renderCartPage();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1818,6 +2014,7 @@
 
       document.getElementById("cartPage").classList.remove("active");
       document.getElementById("productDetailPage").classList.remove("active");
+      document.getElementById("accountPage").classList.remove("active");
       document.getElementById("adminPanel").classList.add("active");
       renderAdminProducts();
       renderOrders();
@@ -1936,16 +2133,15 @@
       if (
         clean.startsWith("data:image/") ||
         clean.startsWith("https://") ||
-        clean.startsWith("http://") ||
-        /^[a-zA-Z0-9._/-]+\.(png|jpe?g|webp|gif|svg)$/i.test(clean)
+        clean.startsWith("http://")
       ) {
         return escapeHtml(clean);
       }
       return "";
     }
 
-    applyLogoImages();
     initAdminAccessButton();
+    updateAccountHeaderBadge();
     renderProducts();
     updateCartBadge();
     renderOrders();
