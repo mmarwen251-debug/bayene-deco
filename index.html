@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bayen Market | الفخامة والتميز</title>
+  <title>Bayen Market | Élégance et Distinction</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-deep: #050505;
@@ -24,12 +24,12 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     body {
       background-color: var(--bg-deep);
-      background-image: 
+      background-image:
         radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
         radial-gradient(circle at 100% 100%, rgba(212, 175, 55, 0.06) 0%, transparent 45%);
       color: var(--gold-primary);
@@ -37,7 +37,6 @@
       line-height: 1.65;
     }
 
-    /* الشريط العلوي الاحترافي */
     header {
       position: sticky;
       top: 0;
@@ -70,14 +69,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
+      font-weight: 800;
       font-size: 1.2rem;
       box-shadow: 0 0 15px var(--gold-glow);
     }
 
     .brand {
       font-size: 1.45rem;
-      font-weight: 900;
+      font-weight: 800;
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -141,7 +140,6 @@
       padding: 24px 16px 70px;
     }
 
-    /* الواجهة الترحيبية الفاخرة */
     .hero-banner {
       position: relative;
       background: linear-gradient(145deg, #121212 0%, #070707 100%);
@@ -168,7 +166,7 @@
 
     .hero-banner h1 {
       font-size: 2rem;
-      font-weight: 900;
+      font-weight: 800;
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -177,12 +175,11 @@
 
     .hero-banner p {
       color: var(--gold-primary);
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto 20px;
       font-size: 1rem;
     }
 
-    /* شريط المميزات */
     .features-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -222,7 +219,6 @@
       justify-content: space-between;
     }
 
-    /* شبكة المنتجات */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -302,7 +298,7 @@
 
     .product-price {
       font-size: 1.2rem;
-      font-weight: 900;
+      font-weight: 800;
       color: var(--gold-light);
     }
 
@@ -321,7 +317,6 @@
       margin-bottom: 8px;
     }
 
-    /* صفحة السلة */
     .cart-view {
       display: none;
       background: var(--bg-surface);
@@ -378,7 +373,7 @@
 
     .cart-total {
       font-size: 1.25rem;
-      font-weight: 900;
+      font-weight: 800;
       color: var(--gold-light);
       margin: 16px 0 22px;
       padding: 12px 16px;
@@ -424,7 +419,6 @@
       display: block;
     }
 
-    /* قسم التواصل والتذييل */
     .contact-card {
       background: linear-gradient(145deg, #121212 0%, #090909 100%);
       border: 1px solid var(--gold-border);
@@ -451,7 +445,6 @@
       background: #040404;
     }
 
-    /* لوحة إدارة المتجر */
     .admin-panel {
       display: none;
       background: var(--bg-surface);
@@ -504,62 +497,473 @@
       <div class="brand">Bayen Market</div>
     </div>
     <div class="nav-actions">
-      <button type="button" onclick="showStoreHome()">الرئيسية</button>
+      <button type="button" onclick="showStoreHome()">Accueil</button>
       <button type="button" class="btn-gold" onclick="openCartPage()">
-        السلة (<span id="cartCount">0</span>)
+        Panier (<span id="cartCount">0</span>)
       </button>
-      <button type="button" onclick="openAdminModal()">إدارة المتجر</button>
+      <button type="button" onclick="openAdminModal()">Administration</button>
     </div>
   </header>
 
   <main>
-    <!-- صفحة السلة وإدخال بيانات العميل -->
-    <section id="cartPage" class="cart-view" aria-label="صفحة السلة وبيانات العميل">
+    <section id="cartPage" class="cart-view" aria-label="Page panier et coordonnées client">
       <div class="panel-header">
-        <h2>سلة المشتريات وبيانات التوصيل</h2>
-        <button type="button" onclick="showStoreHome()">العودة للمتجر</button>
+        <h2>Votre panier et vos coordonnées</h2>
+        <button type="button" onclick="showStoreHome()">Retour à la boutique</button>
       </div>
 
       <div id="cartItemsContainer"></div>
-      <div class="cart-total">المجموع الكلي: <span id="cartTotal">0</span> د.ت</div>
+      <div class="cart-total">Total à payer : <span id="cartTotal">0</span> DT</div>
 
-      <h3 class="section-title">أدخل بياناتك لإتمام الطلب</h3>
+      <h3 class="section-title">Informations de livraison</h3>
       <form id="customerOrderForm" onsubmit="submitOrder(event)">
         <div class="customer-form">
           <div class="field">
-            <label for="firstName">الاسم</label>
-            <input type="text" id="firstName" name="firstName" placeholder="اكتب اسمك" required />
+            <label for="firstName">Prénom</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Entrez votre prénom" required />
           </div>
 
           <div class="field">
-            <label for="lastName">اللقب</label>
-            <input type="text" id="lastName" name="lastName" placeholder="اكتب لقبك" required />
+            <label for="lastName">Nom</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Entrez votre nom" required />
           </div>
 
           <div class="field">
-            <label for="phone">رقم الهاتف</label>
-            <input type="tel" id="phone" name="phone" placeholder="اكتب رقم هاتفك" required />
+            <label for="phone">Numéro de téléphone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Entrez votre numéro de téléphone" required />
           </div>
 
           <div class="field full">
-            <label for="address">العنوان الكامل</label>
-            <textarea id="address" name="address" rows="3" placeholder="الولاية، المدينة، الحي، الشارع..." required></textarea>
+            <label for="address">Adresse complète</label>
+            <textarea id="address" name="address" rows="3" placeholder="Ville, quartier, rue, numéro..." required></textarea>
           </div>
         </div>
 
         <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="submit" class="btn-gold">تأكيد الطلب وإرساله عبر واتساب</button>
-          <button type="button" onclick="clearCart()">إفراغ السلة</button>
+          <button type="submit" class="btn-gold">Confirmer et envoyer sur WhatsApp</button>
+          <button type="button" onclick="clearCart()">Vider le panier</button>
         </div>
       </form>
 
       <div id="orderConfirmation" class="status-box"></div>
     </section>
 
-    <!-- الواجهة الرئيسية للمتجر -->
     <section id="storeHome">
       <div class="hero-banner">
-        <div class="hero-badge">متجر حصري ومميز</div>
-        <h1>مرحباً بكم في Bayen Market</h1>
-        <p>تشكيلة مختارة بعناية وجودة استثنائية. اختر منتجاتك المفضلة وأتمم طلبك بسهولة وسرعة مع التوصيل حتى باب منزلك.</p>
-        <button type="button" class="btn-gold" onclick="document.getElement
+        <div class="hero-badge">Boutique exclusive</div>
+        <h1>Bienvenue chez Bayen Market</h1>
+        <p>Découvrez une sélection soignée alliant style et qualité. Ajoutez vos articles au panier et validez votre commande en quelques clics.</p>
+        <button type="button" class="btn-gold" onclick="document.getElementById('productsSection').scrollIntoView({behavior: 'smooth'})">
+          Découvrir les articles
+        </button>
+      </div>
+
+      <div class="features-bar">
+        <div class="feature-box">
+          <strong>Livraison rapide</strong>
+          <span>Expédition soignée et fiable</span>
+        </div>
+        <div class="feature-box">
+          <strong>Paiement à la livraison</strong>
+          <span>Réglez à la réception de votre colis</span>
+        </div>
+        <div class="feature-box">
+          <strong>Contact direct</strong>
+          <span>Assistance rapide via WhatsApp</span>
+        </div>
+      </div>
+
+      <div id="productsSection">
+        <h2 class="section-title">Articles disponibles</h2>
+        <div id="productsGrid" class="products-grid"></div>
+      </div>
+
+      <section class="contact-card" id="contactSection">
+        <h2 class="section-title" style="justify-content: center;">Contacter Bayen Market</h2>
+        <p>Une question sur une commande ou un article ? Contactez-nous directement :</p>
+        <div class="contact-buttons">
+          <a href="tel:+21626154728" style="text-decoration: none;">
+            <button type="button">Appel : 26154728</button>
+          </a>
+          <a href="https://wa.me/21626154728" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+            <button type="button" class="btn-gold">WhatsApp : 26154728</button>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section id="adminPanel" class="admin-panel" aria-label="Panneau d'administration">
+      <div class="panel-header">
+        <h2>Administration — Bayen Market</h2>
+        <button type="button" onclick="closeAdminPanel()">Fermer</button>
+      </div>
+
+      <h3 class="section-title">Ajouter un nouvel article</h3>
+      <form id="addProductForm" onsubmit="addNewProduct(event)">
+        <div class="admin-grid">
+          <div class="field">
+            <label for="newProdName">Nom de l'article</label>
+            <input type="text" id="newProdName" placeholder="Nom de l'article" required />
+          </div>
+          <div class="field">
+            <label for="newProdPrice">Prix (DT)</label>
+            <input type="number" id="newProdPrice" min="0.5" step="0.5" placeholder="Ex. : 45" required />
+          </div>
+          <div class="field">
+            <label for="newProdImage">URL de l'image (optionnel)</label>
+            <input type="url" id="newProdImage" placeholder="https://..." />
+          </div>
+          <div class="field full">
+            <label for="newProdDesc">Description</label>
+            <input type="text" id="newProdDesc" placeholder="Courte description de l'article" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-gold">Publier l'article</button>
+      </form>
+
+      <div style="margin-top: 28px;">
+        <h3 class="section-title">Articles publiés</h3>
+        <div id="adminProductsList"></div>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <h3 class="section-title">Commandes enregistrées</h3>
+        <div id="ordersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Tous droits réservés &copy; Bayen Market
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "21626154728";
+    const ALLOWED_ADMIN_CODES = ["1234", "2026", "BAYEN"];
+
+    let products = JSON.parse(localStorage.getItem("bayen_market_fr_products") || "[]");
+    let cart = JSON.parse(localStorage.getItem("bayen_market_fr_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("bayen_market_fr_orders") || "[]");
+
+    function saveAll() {
+      localStorage.setItem("bayen_market_fr_products", JSON.stringify(products));
+      localStorage.setItem("bayen_market_fr_cart", JSON.stringify(cart));
+      localStorage.setItem("bayen_market_fr_orders", JSON.stringify(orders));
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = "";
+
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-store-box">
+            <h3>La boutique est prête pour vos articles</h3>
+            <p>Aucun article n'est encore publié. Ajoutez vos articles depuis le bouton <strong>Administration</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      products.forEach((prod) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        const imageHtml = prod.image
+          ? `<img src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)}" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'product-placeholder-icon\\'>B</span>';" />`
+          : `<span class="product-placeholder-icon">B</span>`;
+
+        card.innerHTML = `
+          <div class="product-img-wrap">
+            ${imageHtml}
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-name">${escapeHtml(prod.name)}</div>
+              <div class="product-desc">${escapeHtml(prod.desc)}</div>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">${prod.price} DT</div>
+              <button type="button" class="btn-gold" onclick="addToCart(${prod.id})">
+                Ajouter au panier
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+      }
+      saveAll();
+      updateCartBadge();
+      openCartPage();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      saveAll();
+      updateCartBadge();
+      renderCartPage();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveAll();
+      updateCartBadge();
+      renderCartPage();
+    }
+
+    function openCartPage() {
+      document.getElementById("storeHome").style.display = "none";
+      document.getElementById("adminPanel").classList.remove("active");
+      document.getElementById("cartPage").classList.add("active");
+      document.getElementById("orderConfirmation").classList.remove("show");
+      renderCartPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showStoreHome() {
+      document.getElementById("cartPage").classList.remove("active");
+      document.getElementById("adminPanel").classList.remove("active");
+      document.getElementById("storeHome").style.display = "block";
+      renderProducts();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCartPage() {
+      const container = document.getElementById("cartItemsContainer");
+      const totalEl = document.getElementById("cartTotal");
+
+      if (cart.length === 0) {
+        container.innerHTML = "<p>Votre panier est vide. Ajoutez un article depuis la boutique.</p>";
+        totalEl.textContent = "0";
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = "";
+
+      cart.forEach((item) => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div>
+            <strong style="color: var(--gold-light);">${escapeHtml(item.name)}</strong>
+            <div>${item.price} DT × ${item.qty} = <strong>${lineTotal} DT</strong></div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="changeQty(${item.id}, -1)">-</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      totalEl.textContent = total;
+    }
+
+    function buildWhatsAppMessage(order) {
+      const lines = [
+        "Nouvelle commande — Bayen Market",
+        `Prénom : ${order.firstName}`,
+        `Nom : ${order.lastName}`,
+        `Téléphone : ${order.phone}`,
+        `Adresse : ${order.address}`,
+        "Articles :"
+      ];
+
+      order.items.forEach((item) => {
+        lines.push(`- ${item.name} (x${item.qty}) = ${item.price * item.qty} DT`);
+      });
+
+      lines.push(`Total : ${order.total} DT`);
+      return lines.join("\n");
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+
+      if (cart.length === 0) {
+        alert("Veuillez ajouter au moins un article au panier avant de confirmer.");
+        return;
+      }
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const newOrder = {
+        id: Date.now(),
+        firstName,
+        lastName,
+        phone,
+        address,
+        total,
+        items: [...cart],
+        date: new Date().toLocaleString("fr-FR")
+      };
+
+      const waMessage = buildWhatsAppMessage(newOrder);
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
+      orders.unshift(newOrder);
+      cart = [];
+      saveAll();
+      updateCartBadge();
+      renderCartPage();
+      renderOrders();
+
+      document.getElementById("customerOrderForm").reset();
+      const box = document.getElementById("orderConfirmation");
+      box.innerHTML = `
+        Commande enregistrée. Ouverture de WhatsApp vers le <strong>26154728</strong>...<br />
+        Client : <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong><br />
+        Adresse : <strong>${escapeHtml(address)}</strong><br />
+        Total : <strong>${total} DT</strong><br />
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 12px; text-decoration: none;">
+          <button type="button" class="btn-gold">Ouvrir WhatsApp manuellement</button>
+        </a>
+      `;
+      box.classList.add("show");
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function openAdminModal() {
+      const entered = window.prompt("Entrez le code d'accès à l'administration :");
+      if (entered === null) return;
+
+      const clean = String(entered).trim();
+      if (!ALLOWED_ADMIN_CODES.includes(clean)) {
+        alert("Code incorrect.");
+        return;
+      }
+
+      document.getElementById("cartPage").classList.remove("active");
+      document.getElementById("adminPanel").classList.add("active");
+      renderAdminProducts();
+      renderOrders();
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("adminPanel").classList.remove("active");
+    }
+
+    function addNewProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById("newProdName").value.trim();
+      const price = parseFloat(document.getElementById("newProdPrice").value);
+      const image = document.getElementById("newProdImage").value.trim();
+      const desc = document.getElementById("newProdDesc").value.trim();
+
+      if (!name || isNaN(price) || price <= 0) return;
+
+      products.push({
+        id: Date.now(),
+        name,
+        price,
+        image,
+        desc
+      });
+
+      saveAll();
+      renderProducts();
+      renderAdminProducts();
+      document.getElementById("addProductForm").reset();
+      alert("Article publié sur Bayen Market.");
+    }
+
+    function deleteProduct(productId) {
+      products = products.filter((p) => p.id !== productId);
+      cart = cart.filter((c) => c.id !== productId);
+      saveAll();
+      updateCartBadge();
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById("adminProductsList");
+      if (products.length === 0) {
+        list.innerHTML = "<p>Aucun article publié pour le moment.</p>";
+        return;
+      }
+
+      list.innerHTML = "";
+      products.forEach((prod) => {
+        const row = document.createElement("div");
+        row.className = "admin-prod-item";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(prod.name)}</strong> — <span>${prod.price} DT</span>
+          </div>
+          <button type="button" onclick="deleteProduct(${prod.id})">Supprimer</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("ordersList");
+      if (orders.length === 0) {
+        list.innerHTML = "<p>Aucune commande enregistrée pour le moment.</p>";
+        return;
+      }
+
+      list.innerHTML = "";
+      orders.forEach((ord) => {
+        const itemsText = ord.items.map((i) => `${escapeHtml(i.name)} (x${i.qty})`).join(", ");
+        const div = document.createElement("div");
+        div.className = "order-card";
+        div.innerHTML = `
+          <div><strong>Client :</strong> ${escapeHtml(ord.firstName)} ${escapeHtml(ord.lastName)}</div>
+          <div><strong>Téléphone :</strong> ${escapeHtml(ord.phone)}</div>
+          <div><strong>Adresse :</strong> ${escapeHtml(ord.address)}</div>
+          <div><strong>Articles :</strong> ${itemsText}</div>
+          <div><strong>Total :</strong> ${ord.total} DT — <small>${escapeHtml(ord.date)}</small></div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderProducts();
+    updateCartBadge();
+    renderOrders();
+  </script>
+</body>
+</html>
